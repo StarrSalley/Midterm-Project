@@ -46,7 +46,16 @@ namespace Midterm_Project.FlightReservation
                 int numberOfBags = 0;
                 if (!string.IsNullOrWhiteSpace(bagsInput) && int.TryParse(bagsInput, out numberOfBags))
                 {
-                    totalBaggage = numberOfBags * 25;
+                    //Use a for loop to calculate baggage fees.
+                    // Each bag costs $25. Prompting per bag allows future expansion (e.g., weight, oversize).
+                    for (int i = 1; i <= numberOfBags; i++)
+                    {
+                        Console.Write($"Enter optional description for bag #{i} (press Enter to skip): ");
+                        string? description = Console.ReadLine(); // read but not used now
+                        totalBaggage += 25m;
+                        Console.WriteLine($"Bag #{i} added: $25.00");
+                    }
+
                 }
                 return totalBaggage;
             }
@@ -69,9 +78,18 @@ namespace Midterm_Project.FlightReservation
                 Console.Write("How many seats do you want to purchase? ");
                 string? seatInput = Console.ReadLine();
                 int numberOfSeats = 0;
-                if (!string.IsNullOrWhiteSpace(seatInput) && int.TryParse(seatInput, out numberOfSeats))
+                if (!string.IsNullOrWhiteSpace(seatInput) && int.TryParse(seatInput, out numberOfSeats) && numberOfSeats > 0)
                 {
-                    totalSeats = numberOfSeats * 30;
+                    // Use a while loop to process each seat individually.
+                    int seatCounter = 1;
+                    while (seatCounter <= numberOfSeats)
+                    {
+                        Console.Write($"Enter optional preference for seat #{seatCounter} (e.g., Aisle/Window - press Enter to skip): ");
+                        string? preference = Console.ReadLine(); // read but not used now
+                        totalSeats += 30m;
+                        Console.WriteLine($"Seat #{seatCounter} added: $30.00");
+                        seatCounter++;
+                    }
                 }
                 return totalSeats;
             }

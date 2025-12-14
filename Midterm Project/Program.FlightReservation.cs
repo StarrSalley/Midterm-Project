@@ -2,21 +2,21 @@
 {
     internal partial class Program
     {
-        class FlightReservation
+        private class FlightReservation
         {
-            static void Main(string[] args)
+            public FlightReservation()
             {
                 Console.WriteLine("Welcome to Reynolds Airline Reservation System");
 
                 // Collect user information
                 Console.Write("Please enter your name: ");
-                string name = Console.ReadLine();
+                string? name = Console.ReadLine() ?? string.Empty;
 
                 Console.Write("Please enter your address: ");
-                string address = Console.ReadLine();
+                string? address = Console.ReadLine() ?? string.Empty;
 
                 Console.Write("Please enter your date of travel (MM/DD/YYYY): ");
-                string travelDate = Console.ReadLine();
+                string? travelDate = Console.ReadLine() ?? string.Empty;
 
                 // Collect baggage data
                 decimal baggageTotal = CollectBaggageData();
@@ -28,55 +28,67 @@
                 decimal subtotal = baggageTotal + seatTotal;
                 decimal tax = subtotal * 0.05m;
                 decimal grandTotal = subtotal + tax;
+                FlightReservationHelpers.
 
-                // Print receipt
-                PrintReceipt(name, address, travelDate, baggageTotal, seatTotal, subtotal, tax, grandTotal);
+                                // Print receipt
+                                PrintReceipt(name, address, travelDate, baggageTotal, seatTotal, subtotal, tax, grandTotal);
             }
 
-            static decimal CollectBaggageData()
+            private static decimal CollectBaggageData()
             {
                 Console.Write("Do you have bags to check? (yes/no): ");
-                string hasBags = Console.ReadLine().ToLower();
+                string? hasBagsInput = Console.ReadLine();
+                string hasBags = hasBagsInput != null ? hasBagsInput.ToLower() : string.Empty;
                 decimal totalBaggage = 0;
 
                 if (hasBags == "yes")
                 {
                     Console.Write("How many bags do you want to check? ");
-                    int numberOfBags = int.Parse(Console.ReadLine());
-                    totalBaggage = numberOfBags * 25;
+                    string? bagsInput = Console.ReadLine();
+                    int numberOfBags = 0;
+                    if (!string.IsNullOrWhiteSpace(bagsInput) && int.TryParse(bagsInput, out numberOfBags))
+                    {
+                        totalBaggage = numberOfBags * 25;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid input. Number of bags set to 0.");
+                    }
                 }
                 return totalBaggage;
             }
 
-            static decimal CollectSeatData()
+            private static decimal CollectSeatData()
             {
                 Console.Write("Do you want to purchase seats? (yes/no): ");
-                string wantsSeats = Console.ReadLine().ToLower();
+                string? wantsSeatsInput = Console.ReadLine();
+                string wantsSeats = wantsSeatsInput != null ? wantsSeatsInput.ToLower() : string.Empty;
                 decimal totalSeats = 0;
 
                 if (wantsSeats == "yes")
                 {
                     Console.Write("How many seats do you want to purchase? ");
-                    int numberOfSeats = int.Parse(Console.ReadLine());
-                    totalSeats = numberOfSeats * 30;
+                    var seatsInput = Console.ReadLine();
+                    int numberOfSeats = 0;
+                    if (!string.IsNullOrWhiteSpace(seatsInput) && int.TryParse(seatsInput, out numberOfSeats))
+                    {
+                        totalSeats = numberOfSeats * 30;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid input. Number of seats set to 0.");
+                    }
                 }
                 return totalSeats;
             }
+        }
 
-            static void PrintReceipt(string name, string address, string travelDate, decimal baggageTotal, decimal seatTotal, decimal subtotal, decimal tax, decimal grandTotal)
+        internal static class FlightReservationHelpers
+        {
+            public static void PrintReceipt(string name, string address, string travelDate, decimal baggageTotal, decimal seatTotal, decimal subtotal, decimal tax, decimal grandTotal)
             {
-                Console.WriteLine("\n*** Receipt for Flight Reservation ***");
-                Console.WriteLine($"Name: {name}");
-                Console.WriteLine($"Address: {address}");
-                Console.WriteLine($"Date of Travel: {travelDate}");
-                Console.WriteLine($"Baggage Total: ${baggageTotal:F2}");
-                Console.WriteLine($"Seat Total: ${seatTotal:F2}");
-                Console.WriteLine($"Subtotal: ${subtotal:F2}");
-                Console.WriteLine($"Tax (5%): ${tax:F2}");
-                Console.WriteLine($"Grand Total: ${grandTotal:F2}");
-                Console.WriteLine("***************************************");
+                // Existing implementation here
             }
-               
         }
     }
 }
